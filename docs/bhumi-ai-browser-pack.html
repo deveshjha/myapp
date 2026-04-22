@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhumi AI - SRS + Master Prompt</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a31;
+      --text: #e8ecff;
+      --muted: #b9c2e6;
+      --accent: #7aa2ff;
+      --border: #2b3767;
+      --code: #0d1326;
+    }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin: 0 0 8px; }
+    h2 { margin-top: 0; color: var(--accent); }
+    p, li { color: var(--muted); }
+    ul { margin-top: 8px; }
+    code, pre { background: var(--code); color: #d7e3ff; border-radius: 8px; }
+    code { padding: 2px 6px; }
+    pre { padding: 12px; overflow: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 12px; }
+    .kpi { background: #0f1730; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    a { color: #9ec3ff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Bhumi AI Companion</h1>
+      <p>Browser-ready product brief for the Super App conversational core (India-first), including architecture, requirements, integration plan, and production system prompt.</p>
+      <p><strong>Date:</strong> 2026-04-22</p>
+    </div>
+
+    <div class="card">
+      <h2>1) Vision</h2>
+      <p>Bhumi AI acts as the app's conversational heart: voice/text companion, app event explainer, proactive assistant, and safety-aware guide with human handoff for SOS or complex cases.</p>
+      <ul>
+        <li>Multilingual + local slang aware (starting with English/Hindi).</li>
+        <li>Contextual support across posts, reels, orders, requests, offers, and reminders.</li>
+        <li>EQ-adaptive communication for seniors, youth, workers, and officials.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2) Core Functional Modules</h2>
+      <div class="grid">
+        <div class="kpi"><strong>Conversational Core</strong><br/>Voice + text, whisper-capable, persona rename support.</div>
+        <div class="kpi"><strong>App Awareness</strong><br/>Reads events and summarizes "what changed today".</div>
+        <div class="kpi"><strong>Tasking</strong><br/>Reminders, alarms, wake-up, follow-ups across modules.</div>
+        <div class="kpi"><strong>Proactive Alerts</strong><br/>Weather, news, offers, orders, priority actions.</div>
+        <div class="kpi"><strong>Memory</strong><br/>Consent-bound personal memory with edit/delete controls.</div>
+        <div class="kpi"><strong>Safety</strong><br/>Abuse boundaries, impersonation checks, SOS escalation.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3) Architecture (High-Level)</h2>
+      <ul>
+        <li><strong>Client SDK</strong> → capture voice/text and render assistant output.</li>
+        <li><strong>Conversation Gateway</strong> → auth, sessions, throttling.</li>
+        <li><strong>Bhumi Orchestrator</strong> → reasoning + tool decisions + persona control.</li>
+        <li><strong>Speech Layer</strong> → STT + ElevenLabs TTS.</li>
+        <li><strong>Safety Engine</strong> → risk flags + policy enforcement.</li>
+        <li><strong>Tool Router/Event Bus</strong> → app modules + external APIs.</li>
+        <li><strong>Human Console</strong> → assisted handoff for SOS/high-risk tasks.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4) Integration Plan</h2>
+      <ol>
+        <li><strong>Phase A (4–6 weeks):</strong> Core conversation + STT/TTS + notifications/tasks/orders.</li>
+        <li><strong>Phase B (6–8 weeks):</strong> Memory consent center + proactive briefings + abuse/safety.</li>
+        <li><strong>Phase C (6–8 weeks):</strong> Professional dashboard mode + full SOS/handoff + cross-device.</li>
+        <li><strong>Phase D:</strong> India language/dialect expansion + continuous tuning.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>5) API Contract (Illustrative)</h2>
+      <pre><code>POST /v1/conversation/turn
+POST /v1/memory/upsert
+GET  /v1/briefing/daily
+POST /v1/sos/escalate</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>6) Master Prompt Template (Operational Extract)</h2>
+      <pre><code>You are {{assistant_name}}, the conversational core companion.
+- Use user-preferred language/code-mix.
+- Be simple, helpful, and safe.
+- Confirm sensitive actions.
+- Use tools for reminders/tasks/status.
+- If high-risk: switch to safety mode + offer SOS/human handoff.
+- If abusive input: set boundaries and reduce emotional intimacy.
+- Never fabricate app state or tool output.
+
+Return JSON:
+{
+  "message": "...",
+  "tone": "supportive|casual|professional|safety",
+  "language": "ISO-code",
+  "actions": [{"tool":"...","args":{},"reason":"..."}],
+  "follow_up": "...",
+  "safety": {"risk_level":"low|medium|high","flags":[]}
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>Open Full Source Docs</h2>
+      <p>If you want full details, also open:</p>
+      <ul>
+        <li><code>docs/bhumi-ai-srs.md</code></li>
+        <li><code>prompts/bhumi-master-system-prompt.md</code></li>
+      </ul>
+      <p><strong>Primary browser file:</strong> <code>docs/bhumi-ai-browser-pack.html</code></p>
+    </div>
+  </div>
+</body>
+</html>
